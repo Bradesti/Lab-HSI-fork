@@ -17,11 +17,17 @@ main:
 
     push rbx
 
-    ; TODO: calculate the sum of first N fibonacci numbers
-    ;       (f(0) = 0, f(1) = 1)
-    xor rax, rax     ;store the sum in rax
+    mov rcx, [N]
+    add rcx, 1
+    xor rax, rax
+    mov rbx, 1
 
-    ; Use the loop instruction
+calc_fib:
+    add rax, rbx
+    xchg rax, rbx
+    loop calc_fib
+
+    dec rax
 
     mov rdi, sum_print_format
     mov rsi, [N]
