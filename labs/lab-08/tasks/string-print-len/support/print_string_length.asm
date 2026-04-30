@@ -10,11 +10,10 @@ print_string_length:
     push rbp
     mov rbp, rsp
 
-    ; TODO: save the used registers and align the stack, if needed
+    mov rsi, rdi
+    mov rdi, print_format
 
-    ; TODO: print the string length
-
-    ; TODO: restore the used registers and the stack pointer, if altered
+    call printf
 
     leave
     ret
