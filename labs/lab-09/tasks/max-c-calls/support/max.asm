@@ -7,6 +7,7 @@ global get_max
 
 ; RDI = array pointer
 ; RSI = array length
+; RDX = max index pointer
 get_max:
     push rbp
     mov  rbp, rsp
@@ -23,6 +24,7 @@ compare:
     cmp eax, [rdi + 4*rcx]
     jge check_end
     mov eax, [rdi + 4*rcx]
+    mov [rdx], rcx ; update max idx
 check_end:
     loop compare
 
