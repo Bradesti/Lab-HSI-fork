@@ -8,6 +8,7 @@ section .data
     len: equ $-arr
 
     fmt: db "max: %u", 10, 0
+    fmt_idx: db "idx: %u", 10, 0
 
 section .bss
     ; we are _reserving_ space for a double word (4 bytes)
@@ -21,6 +22,9 @@ global main
 main:
     push ebp
     mov ebp, esp
+
+    ; push 3rd argument on the stack
+    push pos
 
     ; push 2nd argument on the stack
     ; NOTE: len is the total array size; we want the number of elements
@@ -40,6 +44,13 @@ main:
 
     mov eax, fmt
     push fmt
+
+    call printf
+
+    ; print idx of maximum value
+    push dword[pos]
+    mov eax, fmt_idx
+    push fmt_idx
 
     call printf
 
