@@ -2,12 +2,14 @@
 
 extern printf
 extern get_max
+extern idx
 
 section .data
     arr: dd 19, 7, 129, 87, 54, 218, 67, 12, 19, 99
     len: equ $-arr
 
     fmt: db "max: %u", 10, 0
+    fmt_idx: db "idx: %u", 10, 0
 
 section .text
 
@@ -29,6 +31,11 @@ main:
     ; NOTE: RAX holds the return value of get_max()
     mov rdi, fmt
     mov rsi, rax
+    call printf
+
+    ; print max value index
+    mov rdi, fmt_idx
+    mov rsi, qword[idx]
     call printf
 
     ; set exit code 0 (in main)
