@@ -48,7 +48,9 @@ fill_byte:
     cmp rcx, 64
     jl fill_byte
 
-    ; TODO 3: Print "DEADBEEF" instead of "CAFEBABE"
+    ; Print "DEADBEEF" instead of "CAFEBABE"
+
+    mov dword [rbp - 8], 0xDEADBEEF
 
     ; Text before printing buffer.
     mov rdi, buffer_intro_message
@@ -73,10 +75,10 @@ print_byte:
     pop rcx                ; restore rcx
     inc rcx
 
-    ; TODO 1: Print the next bytes 4
-    ; TODO 2: After printing the local variable,
-    ; print the next 8 bytes (What contain the next 8 bytes?)
-    cmp ecx, 64
+    ; this will print var, then 4 garbage bytes, 
+    ; then rbp
+
+    cmp ecx, 76
     jl print_byte
 
     ; Print new line. C equivalent instruction is puts("").
